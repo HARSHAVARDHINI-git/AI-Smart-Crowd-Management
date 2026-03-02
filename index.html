@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Crowd Intelligence | AI Security</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-wrapper">
+        <!-- GLOBAL HEADER -->
+        <header>
+            <div class="logo-section">
+                <div class="logo-rect">
+                    <i data-lucide="shield-check" style="color: white; width: 24px;"></i>
+                </div>
+                <div class="title-section">
+                    <h1>CROWD SENSE AI</h1>
+                    <p style="font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.1em; font-weight: 700;">
+                        PRECISION THREAT MONITORING</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div style="text-align: right; margin-right: 1.5rem;">
+                    <div id="current-time" style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);">
+                        00:00:00</div>
+                    <div id="current-date" style="font-size: 0.7rem; color: var(--text-dim); font-weight: 600;">LOADING
+                        SYSTEM...</div>
+                </div>
+                <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                    <i data-lucide="moon" id="theme-icon"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- TOP STATS ROW -->
+        <div class="card stat-box" id="count-card">
+            <div class="stat-label">Total Occupancy</div>
+            <div id="crowd-count">0</div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.75rem;">
+                <i data-lucide="users" style="width: 14px;"></i> <span>ACTIVE DETECTIONS</span>
+            </div>
+        </div>
+
+        <div class="card stat-box" id="density-card">
+            <div class="stat-label">Density Index</div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem;">
+                <div class="circular-metric">
+                    <div class="circular-progress" id="circular-progress">
+                        <span class="progress-label" id="progress-val">0%</span>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <p style="font-size: 0.7rem; color: var(--text-dim);">UTILIZATION</p>
+                    <p style="font-weight: 700; font-size: 1.1rem; color: var(--brand-accent);">NOMINAL</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card stat-box" id="status-card">
+            <div class="stat-label">Threat Level</div>
+            <div id="status-display"
+                style="padding: 1rem; border-radius: 12px; margin-top: 1rem; display: flex; align-items: center; gap: 0.75rem; font-weight: 700;">
+                <i id="status-icon" data-lucide="activity"></i>
+                <span id="status-text">INITIALIZING</span>
+            </div>
+            <p style="font-size: 0.65rem; color: var(--text-dim); margin-top: 0.75rem;">ADAPTIVE AI MONITORING ACTIVE
+            </p>
+        </div>
+
+        <div class="card stat-box" id="alert-card-stat">
+            <div class="stat-label">Critical Alerts</div>
+            <div id="alert-box" style="height: 100%; display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; opacity: 0.4;">
+                    <i data-lucide="bell" style="width: 38px; height: 38px; color: var(--text-dim);"></i>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">System Nominal</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- LIVE FEED HUB -->
+        <div class="card feed-section">
+            <div class="feed-grid">
+                <!-- PRIMARY CAM -->
+                <div class="feed-container">
+                    <div class="feed-title-bar-overlay">
+                        <div class="badge">
+                            <div
+                                style="width: 8px; height: 8px; background: #ef4444; border-radius: 50%; animation: pulse 1s infinite;">
+                            </div>
+                            <span>LAPTOP CAMERA</span>
+                        </div>
+                    </div>
+                    <div class="feed-viewport">
+                        <img id="feed-img-0" src="http://127.0.0.1:8001/video_feed/0" class="feed-img"
+                            onerror="this.src='feed_mockup.png'">
+                    </div>
+                </div>
+
+                <!-- PHONE CAM -->
+                <div class="feed-container">
+                    <div class="feed-title-bar-overlay">
+                        <div class="badge">
+                            <div
+                                style="width: 8px; height: 8px; background: #10b981; border-radius: 50%; animation: pulse 1s infinite;">
+                            </div>
+                            <span>PHONE CAMERA</span>
+                        </div>
+                    </div>
+                    <div class="feed-viewport">
+                        <img id="feed-img-1" src="http://127.0.0.1:8001/video_feed/1" class="feed-img"
+                            onerror="this.src='feed_mockup.png'">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTROL TERMINAL -->
+        <div class="card control-section">
+            <div id="admin-login-section">
+                <div class="stat-label" style="margin-bottom: 1.5rem;">Secure Access</div>
+                <input type="password" id="admin-password" class="admin-glass-input" placeholder="Admin Passkey">
+                <button class="btn-enterprise" onclick="validateAdmin()" style="margin-top: 1rem;">Authenticate</button>
+                <p id="login-error"
+                    style="color: var(--semantic-danger); font-size: 0.75rem; margin-top: 0.75rem; display: none; font-weight: 600;">
+                    INVALID PASSKEY. ACCESS DENIED.</p>
+            </div>
+
+            <div id="admin-panel" style="display: none; flex-direction: column; height: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div class="stat-label">System Console</div>
+                    <button onclick="logoutAdmin()"
+                        style="background:none; border:none; color:var(--text-dim); cursor:pointer;"><i
+                            data-lucide="power" style="width:18px;"></i></button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <div>
+                        <p class="stat-label" style="font-size: 0.6rem;">Safe Threshold</p>
+                        <input type="number" id="safe-limit-input" value="1" onchange="updateSystemLimits()"
+                            class="admin-glass-input" style="font-size: 1.5rem; font-weight: 800;">
+                    </div>
+                    <div>
+                        <p class="stat-label" style="font-size: 0.6rem;">Alert Threshold</p>
+                        <input type="number" id="warning-limit-input" value="2" onchange="updateSystemLimits()"
+                            class="admin-glass-input"
+                            style="font-size: 1.5rem; font-weight: 800; color: var(--semantic-danger);">
+                    </div>
+                </div>
+
+                <div style="flex-grow: 1;">
+                    <div class="toggle-row">
+                        <span class="stat-label"><i data-lucide="phone" style="width:14px; vertical-align:middle;"></i>
+                            Alert Number</span>
+                        <input type="text" id="admin-mobile-input" placeholder="+1234567890"
+                            onchange="updateBackendSettings()" class="admin-glass-input"
+                            style="width: 120px; font-size: 0.75rem; padding: 0.25rem 0.5rem; text-align: right;">
+                    </div>
+                    <div class="toggle-row">
+                        <span class="stat-label"><i data-lucide="camera" style="width:14px; vertical-align:middle;"></i>
+                            Feed Pipeline</span>
+                        <label class="switch">
+                            <input type="checkbox" id="stream-toggle" checked onchange="toggleCameraStream()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="stat-label"><i data-lucide="layers" style="width:14px; vertical-align:middle;"></i>
+                            Density Overlay</span>
+                        <label class="switch">
+                            <input type="checkbox" id="heatmap-toggle" onchange="updateBackendSettings()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="stat-label"><i data-lucide="user-check"
+                                style="width:14px; vertical-align:middle;"></i> Anonymization</span>
+                        <label class="switch">
+                            <input type="checkbox" id="privacy-toggle" onchange="updateBackendSettings()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="stat-label"><i data-lucide="radio" style="width:14px; vertical-align:middle;"></i>
+                            Audio Alerts</span>
+                        <div style="display:flex; align-items:center; gap:0.5rem;">
+                            <button onclick="testAudio()" title="Test Sound"
+                                style="background:none; border:none; color:var(--brand-primary); cursor:pointer;">
+                                <i data-lucide="play-circle" style="width:16px;"></i>
+                            </button>
+                            <label class="switch">
+                                <input type="checkbox" id="alerts-toggle" onchange="updateBackendSettings()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="stat-label"><i data-lucide="navigation"
+                                style="width:14px; vertical-align:middle;"></i> Dijkstra Mode</span>
+                        <label class="switch">
+                            <input type="checkbox" id="dijkstra-toggle" onchange="updateBackendSettings()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn-enterprise" onclick="location.reload()"
+                    style="margin-top: 2rem; background: var(--bg-surface); color: var(--text-main); border: 2px solid var(--brand-primary);">System
+                    Reboot</button>
+            </div>
+        </div>
+
+        <!-- ANALYTICS TREND ENGINE (Relocated) -->
+        <div class="card trend-card" id="analytics-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="stat-label"><i data-lucide="trending-up"
+                            style="width: 14px; vertical-align: middle;"></i> Temporal Density Trend</div>
+                </div>
+                <div class="badge"
+                    style="border-color: var(--brand-primary); color: var(--brand-primary); font-size: 0.6rem;">
+                    <div class="dot" style="background: var(--brand-primary);"></div> LIVE
+                </div>
+            </div>
+            <div style="height: 300px; width: 100%; padding-top: 2rem;">
+                <canvas id="crowdTrendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- EVIDENCE GALLERY -->
+        <div class="card evidence-vault">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="stat-label">Historical Threat Evidence</div>
+                <div style="display: flex; gap: 0.75rem;">
+                    <button class="badge" id="clear-all-btn"
+                        style="background: rgba(239, 68, 68, 0.1); border-color: var(--semantic-danger); color: var(--semantic-danger); cursor: pointer; height: 100%;">
+                        <i data-lucide="trash-2" style="width:14px;"></i> <span>CLEAR ALL</span>
+                    </button>
+                    <div class="badge" style="border-color: var(--semantic-danger); color: var(--semantic-danger);">
+                        <i data-lucide="eye" style="width:14px;"></i> <span>AUDIT READY</span>
+                    </div>
+                </div>
+            </div>
+            <div id="evidence-gallery" class="evidence-grid">
+                <div
+                    style="grid-column: 1 / -1; text-align: center; padding: 4rem; border: 2px dashed var(--bg-card-border); border-radius: 20px;">
+                    <i data-lucide="box"
+                        style="width: 48px; height: 48px; color: var(--text-dim); opacity: 0.3; margin-bottom: 1rem;"></i>
+                    <p style="color: var(--text-dim);">NO THREAT LOGS RECORDED</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="warning-buzzer" style="display:none;"></audio>
+    <script src="app.js"></script>
+    <script>
+        // THEME ENGINE
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                icon.setAttribute('data-lucide', 'sun');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                icon.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+        }
+
+        // CLOCK ENGINE
+        function updateUIClock() {
+            const now = new Date();
+            document.getElementById('current-time').innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+            document.getElementById('current-date').innerText = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }).toUpperCase();
+        }
+        setInterval(updateUIClock, 1000);
+        updateUIClock();
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

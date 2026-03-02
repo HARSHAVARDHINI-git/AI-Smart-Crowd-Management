@@ -1,0 +1,25 @@
+# CrowdAlertSystem - Python Backend Dependencies
+# Install with: pip install -r requirements.txt
+
+# Web Framework
+flask==3.0.3
+flask-cors==4.0.1
+python-dotenv==1.0.1     # loads .env file for secret credentials
+
+# Computer Vision & AI
+opencv-python==4.10.0.84
+ultralytics==8.2.80         # YOLOv8
+
+# Numerical Computing
+numpy==1.26.4
+
+# Telephony / SMS Alerts
+twilio==9.2.3
+
+# Utilities (standard library, listed for reference)
+# threading  - built-in
+# datetime   - built-in
+# json       - built-in
+# os         - built-in
+# heapq      - built-in
+# time       - built-in
